@@ -58,7 +58,6 @@ namespace BlogSite.UI
             .AddOpenIdConnect(cfg =>
             {
                 cfg.ClientId = "a2eb5c80-ab7e-4b63-9026-c00de34df8b0";
-                cfg.ClientSecret = "nB-8Q~2GU4EUlft5rJ_pXlRAnFQWwIBpmJuincD3";
                 cfg.Authority = "https://login.microsoftonline.com/organizations/v2.0";
                 cfg.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
                 {
