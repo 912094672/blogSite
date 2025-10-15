@@ -1,0 +1,4 @@
+
+<text class="text">User: {{name}}</text>
+<text class="text">Email: {{email}}</text>
+<text class="text">Wechat uid: {{wxname}}</text>

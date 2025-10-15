@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "My Blogs",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "t-cell": "tdesign-miniprogram/cell/cell",
+    "t-tab-bar": "tdesign-miniprogram/tab-bar/tab-bar",
+    "t-tab-bar-item": "tdesign-miniprogram/tab-bar-item/tab-bar-item",
+    "MyInfo":"./Components/myinfo"
+  }
+ 
+}

@@ -1,0 +1,20 @@
+<!--pages/playground/Blog/BlogList.wxml-->
+<view>
+<view wx:if="{{barValue == 'blogList'}}">
+  <view  wx:for="{{list}}" wx:key="id">
+    <t-cell title="{{item.title}}" description="{{item.summary}}" url="BlogDetail?id={{item.id}}" ></t-cell>
+  </view>
+</view>
+<view wx:elif="{{barValue == 'myInfo'}}">
+<MyInfo/>
+</view>
+
+<t-tab-bar value="{{barValue}}" bindchange="onBarChange" theme="tag" split="{{false}}">
+  <t-tab-bar-item
+    wx:for="{{barList}}"
+    wx:key="index"
+    value="{{item.value}}"
+    icon="{{item.icon}}"
+  ></t-tab-bar-item>
+</t-tab-bar>
+</view>

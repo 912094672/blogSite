@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/playground/playground",
+    "pages/playground/login/password",
+    "pages/playground/Blog/BlogList",
+    "pages/azureLogin/loginpage",
+    "pages/playground/Blog/BlogDetail",
+    "pages/azureLogin/jwtpage",
+    "pages/azureLogin/logout"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Weixin",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {}
+}

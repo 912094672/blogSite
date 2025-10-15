@@ -1,0 +1,5 @@
+/* pages/playground.wxss */
+.button{
+  width: 490rpx; height: 94rpx; box-sizing: border-box;
+  margin-top: 120rpx;
+}

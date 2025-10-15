@@ -1,0 +1,3 @@
+<!--pages/login/jwtpage.wxml-->
+<text>pages/login/jwtpage.wxml</text>
+<text>{{jwt}}</text>

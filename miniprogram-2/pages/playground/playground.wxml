@@ -1,0 +1,10 @@
+<view>
+<button class="button"  bind:tap="login">login</button>
+<text>{{user_login}}</text>
+<button class="button"  bind:tap="checkSession">check session</button>
+<text>{{session_check}}</text>
+<button class="button" bind:tap="toWeb">To Login Web</button>
+<button class="button" bind:tap="jwt">JWT Web</button>
+<t-input label="CanIUse" bind:enter="canIUse" />
+<text>{{canIUse}}</text>
+</view>

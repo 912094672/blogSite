@@ -1,0 +1,71 @@
+stages:
+    - test
+    - upload
+    - deploy
+
+
+test:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    variables:
+        DOTNET_CLI_OPTS: '--test-adapter-path:. --logger:"junit;LogFilePath=..\..\artifacts\{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"'
+    stage: test
+    script: 
+        - dotnet test src/BlogSite.Testing/ $DOTNET_CLI_OPTS
+        - dotnet test src/BlogSite.Smoke.Testing/ $DOTNET_CLI_OPTS
+    artifacts:
+        when: always
+        reports:
+            junit:
+                - ./**/*test-result.xml
+
+build:
+    stage: upload
+    image: quay.io/buildah/stable
+    variables:
+    # Use vfs with buildah. Docker offers overlayfs as a default, but Buildah
+    # cannot stack overlayfs on top of another overlayfs filesystem.
+        STORAGE_DRIVER: vfs
+    # Write all image metadata in the docker format, not the standard OCI format.
+    # Newer versions of docker can handle the OCI format, but older versions, like
+    # the one shipped with Fedora 30, cannot handle the format.
+        BUILDAH_FORMAT: docker
+        FQ_IMAGE_NAME: "jing074/blogui:v$CI_PIPELINE_IID"
+    before_script:
+    # GitLab container registry credentials taken from the
+    # [predefined CI/CD variables](../variables/index.md#predefined-cicd-variables)
+    # to authenticate to the registry.
+        - buildah login -u "$DOCKER_USER" -p $DOCKER_PWD docker.io
+    script:
+        - buildah images
+        - buildah build -t $FQ_IMAGE_NAME
+        - buildah images
+        - buildah push $FQ_IMAGE_NAME
+    rules:
+        - if: $CI_COMMIT_REF_NAME == "master"
+          when: manual
+          allow_failure: true
+
+deploy:
+    stage: deploy
+    variables:
+        FQ_IMAGE_NAME: "jing074/blogui:v$CI_PIPELINE_IID"
+    script:
+        - mkdir deploy
+        - cd deploy
+        - echo "docker kill myblog" | tee file.txt
+        - echo "docker run -d --name myblog --rm -p 8080:443 --add-host=host.docker.internal:host-gateway $FQ_IMAGE_NAME" | tee -a file.txt
+    artifacts:
+        paths:
+            - deploy/file.txt
+    rules:
+        - if: $CI_COMMIT_REF_NAME == "master"
+          when: manual
+          allow_failure: true
+
+
+
+
+
+    
+
+    

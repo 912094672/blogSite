@@ -1,0 +1,5 @@
+/* pages/playground/Blog/Components/myinfo.wxss */
+.text{
+  display: block;
+  margin: 50rpx;
+}

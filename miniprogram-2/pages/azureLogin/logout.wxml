@@ -1,0 +1,2 @@
+<!--pages/login/logout..wxml-->
+<web-view src="https://login.microsoftonline.com/common/oauth2/v2.0/logout"> </web-view>

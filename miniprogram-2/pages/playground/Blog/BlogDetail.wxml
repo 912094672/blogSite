@@ -1,0 +1,8 @@
+<!--pages/playground/Blog/BlogDetail.wxml-->
+<view style="padding: 30rpx;">
+<text class="block" style="text-align: -webkit-center; font-size: x-large; color:violet;">{{title}}</text>
+<text class="subTitle" style="margin-top: 30rpx;">Author:{{author}}</text>
+<text class="subTitle" style="margin-top: 30rpx; right: 0rpx;">Date:{{createdDay}}</text>
+<t-divider/>
+<text class="content">{{content}}</text>
+</view>

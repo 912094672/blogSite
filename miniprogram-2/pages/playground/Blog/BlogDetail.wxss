@@ -1,0 +1,17 @@
+/* pages/playground/Blog/BlogDetail.wxss */
+.block {
+display: block;
+}
+.subTitle{
+  color:goldenrod;
+  display: block;
+  text-align: right;
+}
+.content{
+  color: grey;
+  display: block;
+  font-family:Arial, Helvetica, sans-serif;
+  word-spacing: 3px;
+  line-height: 1.5;
+
+}
